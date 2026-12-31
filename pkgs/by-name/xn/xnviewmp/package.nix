@@ -51,7 +51,9 @@ appimageTools.wrapType2 (finalAttrs: {
     pkgs.qt6.qtbase
   ];
 
+  # buildFHSEnv skips the install phase, so copyDesktopItems never runs.
   extraInstallCommands = ''
+    install -m 444 -D -t $out/share/applications ${lib.head finalAttrs.desktopItems}/share/applications/*
     install -m 444 -D ${finalAttrs.icon} $out/share/icons/hicolor/512x512/apps/xnviewmp.png
   '';
 
